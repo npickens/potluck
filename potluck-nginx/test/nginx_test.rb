@@ -121,8 +121,9 @@ class NginxTest < Minitest::Test
 
   test('does not normalize trailing slash(es) in URIs when :trailing_slash is not given') do
     map = <<~CONFIG
-      map $uri $hello_world_uri {
-        default $uri;
+      map $request_uri $hello_world_uri {
+        default $request_uri;
+        ~^([^?]+)(\\?.*)?$ $1;
       }
     CONFIG
 
@@ -131,9 +132,10 @@ class NginxTest < Minitest::Test
 
   test('strips trailing slash(es) in URIs when trailing_slash: false') do
     map = <<~CONFIG
-      map $uri $hello_world_uri {
-        default $uri;
-        ~^(.*/[^/.]+)/+$ $1;
+      map $request_uri $hello_world_uri {
+        default $request_uri;
+        ~^(.*/[^/?.]+)/+(\\?.*)?$ $1;
+        ~^([^?]+)(\\?.*)?$ $1;
       }
     CONFIG
 
@@ -142,9 +144,10 @@ class NginxTest < Minitest::Test
 
   test('ensures trailing slash in URIs when trailing_slash: true') do
     map = <<~CONFIG
-      map $uri $hello_world_uri {
-        default $uri;
-        ~^(.*/[^/.]+)$ $1/;
+      map $request_uri $hello_world_uri {
+        default $request_uri;
+        ~^(.*/[^/?.]+)(\\?.*)?$ $1/;
+        ~^([^?]+)(\\?.*)?$ $1;
       }
     CONFIG
 

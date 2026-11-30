@@ -2,7 +2,7 @@
 
 ## Upcoming (Unreleased)
 
-* Nothing yet
+* Fix Nginx infinite redirect when path contains URL-encoded characters
 
 ## 0.0.8 (2025 March 19)
 
