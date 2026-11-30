@@ -363,8 +363,6 @@ module Potluck
           c.ssl_session_cache('shared:SSL:10m', soft: true)
           c.ssl_session_tickets('off', soft: true)
           c.ssl_session_timeout('1d', soft: true)
-          c.ssl_stapling('on', soft: true)
-          c.ssl_stapling_verify('on', soft: true)
 
           add_deprecated_config(@deprecated_ssl_config)
         end
@@ -481,13 +479,6 @@ module Potluck
 
       csr = File.join(@dir, "#{@host}.csr")
       ssl_certificate, ssl_certificate_key, ssl_dhparam, auto_generated = ssl_config_values
-
-      if auto_generated
-        config.server(0) do |c|
-          c.ssl_stapling('off')
-          c.ssl_stapling_verify('off')
-        end
-      end
 
       return if !auto_generated || (
         csr && File.exist?(csr) &&
